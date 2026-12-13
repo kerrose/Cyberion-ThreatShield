@@ -1,0 +1,19 @@
+
+id: DET-AUTH-001
+name: Repeated Failed Login Attempts
+description: Detects repeated failed logins against the same account from one source IP.
+type: threshold
+severity: high
+
+threshold:
+  event_type: failed_login
+  count: 5
+  window_minutes: 10
+  group_by:
+    - username
+    - source_ip
+
+mitre:
+  tactic: Credential Access
+  technique: T1110
+  technique_name: Brute Force
