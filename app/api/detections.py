@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
@@ -47,6 +47,16 @@ def get_alert(
 ):
     """Retrieve an individual security alert."""
 
-    return db.query(SecurityAlert).filter(
-        SecurityAlert.id == alert_id
-    ).first()
+    alert = (
+        db.query(SecurityAlert)
+        .filter(SecurityAlert.id == alert_id)
+        .first()
+    )
+
+    if alert is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Alert not found",
+        )
+
+    return alert
