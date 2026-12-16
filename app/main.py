@@ -6,13 +6,18 @@ from fastapi import FastAPI
 
 from app.api.events import router as events_router
 from app.api.detections import router as detections_router
+from app.api.hunts import router as hunts_router
 
 from app.database.base import Base
 from app.database.session import engine
 
-# Register database models before creating tables.
-from app.models.event import SecurityEvent  # noqa: F401
-from app.models.alert import SecurityAlert  # noqa: F401
+# Register all database models before creating tables.
+from app.models import (
+    SecurityEvent,
+    SecurityAlert,
+    ThreatHunt,
+    HuntEvidence,
+)
 
 
 @asynccontextmanager
@@ -25,7 +30,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Cyberion ThreatShield",
     description="Detection Engineering and Threat Hunting Platform",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -35,7 +40,7 @@ def root():
     return {
         "project": "Cyberion ThreatShield",
         "status": "running",
-        "version": "0.2.0",
+        "version": "0.3.0",
     }
 
 
@@ -49,3 +54,4 @@ def health():
 
 app.include_router(events_router)
 app.include_router(detections_router)
+app.include_router(hunts_router)
