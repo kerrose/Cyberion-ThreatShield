@@ -9,6 +9,7 @@ from app.api.detections import router as detections_router
 from app.api.hunts import router as hunts_router
 from app.api.incidents import router as incidents_router
 from app.api.coverage import router as coverage_router
+from app.api.playbooks import router as playbooks_router
 
 from app.database.base import Base
 from app.database.session import engine
@@ -21,6 +22,8 @@ from app.models import (
     Incident,
     IncidentAlert,
     IncidentActivity,
+    PlaybookExecution,
+    PlaybookStepExecution,
 )
 
 
@@ -34,7 +37,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Cyberion ThreatShield",
     description="Detection Engineering and Threat Hunting Platform",
-    version="0.5.0",
+    version="0.6.0",
     lifespan=lifespan,
 )
 
@@ -44,7 +47,7 @@ def root():
     return {
         "project": "Cyberion ThreatShield",
         "status": "running",
-        "version": "0.5.0",
+        "version": "0.6.0",
     }
 
 
@@ -61,3 +64,4 @@ app.include_router(detections_router)
 app.include_router(hunts_router)
 app.include_router(incidents_router)
 app.include_router(coverage_router)
+app.include_router(playbooks_router)
