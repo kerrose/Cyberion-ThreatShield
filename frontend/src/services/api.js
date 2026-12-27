@@ -18,4 +18,16 @@ export async function getTrends(days = 7) {
   return response.data;
 }
 
+export async function getEvents(limit = 500) {
+  const response = await api.get("/events/", {
+    params: { limit },
+  });
+  return response.data;
+}
+
+export async function getEvent(eventId) {
+  const response = await api.get(`/events/${eventId}`);
+  return response.data;
+}
+
 export default api;
