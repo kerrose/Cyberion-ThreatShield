@@ -36,6 +36,7 @@ import {
 } from "recharts";
 
 import { getOverview, getTrends } from "./services/api";
+import EventsPage from "./components/EventsPage";
 import "./App.css";
 
 const navigation = [
@@ -119,6 +120,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [lastUpdated, setLastUpdated] = useState(null);
+  const [activePage, setActivePage] = useState("Overview");
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -184,15 +186,27 @@ function App() {
         <div className="sidebar-label">SECURITY OPERATIONS</div>
 
         <nav className="navigation">
-          {navigation.map(({ label, icon: Icon, active }) => (
-            <div
+          {navigation.map(({ label, icon: Icon }) => (
+            <button
               key={label}
-              className={`nav-item ${active ? "active" : ""}`}
+              type="button"
+              className={`nav-item ${activePage === label ? "active" : ""}`}
+              onClick={() => setActivePage(label)}
+              aria-current={activePage === label ? "page" : undefined}
+              style={{
+                width: "100%",
+                background: "transparent",
+                border: 0,
+                color: "inherit",
+                font: "inherit",
+                textAlign: "left",
+                cursor: "pointer",
+              }}
             >
               <Icon size={18} />
               <span>{label}</span>
-              {active && <span className="active-indicator" />}
-            </div>
+              {activePage === label && <span className="active-indicator" />}
+            </button>
           ))}
         </nav>
 
@@ -213,7 +227,7 @@ function App() {
           <div className="breadcrumb">
             <span>Security Operations</span>
             <span className="breadcrumb-divider">/</span>
-            <strong>Overview</strong>
+            <strong>{activePage}</strong>
           </div>
 
           <div className="topbar-actions">
@@ -235,6 +249,7 @@ function App() {
           </div>
         </header>
 
+        {activePage === "Overview" ? (
         <div className="dashboard-content">
           <section className="welcome-section">
             <div>
@@ -536,6 +551,22 @@ function App() {
             <span>v0.7.0</span>
           </footer>
         </div>
+        ) : activePage === "Events" ? (
+          <EventsPage />
+        ) : (
+          <div className="dashboard-content">
+            <section className="welcome-section">
+              <div>
+                <div className="eyebrow">
+                  <span className="status-dot" />
+                  SECURITY OPERATIONS CENTER
+                </div>
+                <h1>{activePage}</h1>
+                <p>This module is scheduled for implementation.</p>
+              </div>
+            </section>
+          </div>
+        )}
       </main>
     </div>
   );
