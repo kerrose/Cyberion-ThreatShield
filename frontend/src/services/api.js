@@ -60,6 +60,47 @@ export async function runDetections() {
 }
 
 // ================================
+// Threat Hunting
+// ================================
+
+export async function getHunts() {
+  const response = await api.get("/hunts/");
+  return response.data;
+}
+
+export async function getHunt(huntId) {
+  const response = await api.get(`/hunts/${huntId}`);
+  return response.data;
+}
+
+export async function createHunt(payload) {
+  const response = await api.post("/hunts/", payload);
+  return response.data;
+}
+
+export async function executeHunt(huntId) {
+  const response = await api.post(`/hunts/${huntId}/execute`);
+  return response.data;
+}
+
+export async function getHuntEvidence(huntId) {
+  const response = await api.get(`/hunts/${huntId}/evidence`);
+  return response.data;
+}
+
+export async function addHuntEvidence(huntId, payload) {
+  const response = await api.post(`/hunts/${huntId}/evidence`, payload);
+  return response.data;
+}
+
+export async function completeHunt(huntId, conclusion) {
+  const response = await api.post(`/hunts/${huntId}/complete`, {
+    conclusion,
+  });
+  return response.data;
+}
+
+// ================================
 // Axios Instance
 // ================================
 
