@@ -101,6 +101,77 @@ export async function completeHunt(huntId, conclusion) {
 }
 
 // ================================
+// Incident Management
+// ================================
+
+export async function getIncidents(filters = {}) {
+  const response = await api.get("/incidents/", {
+    params: filters,
+  });
+  return response.data;
+}
+
+export async function getIncident(incidentId) {
+  const response = await api.get(`/incidents/${incidentId}`);
+  return response.data;
+}
+
+export async function createIncident(payload) {
+  const response = await api.post("/incidents/", payload);
+  return response.data;
+}
+
+export async function createIncidentFromAlert(alertId) {
+  const response = await api.post(`/incidents/from-alert/${alertId}`);
+  return response.data;
+}
+
+export async function assignIncident(incidentId, payload) {
+  const response = await api.patch(
+    `/incidents/${incidentId}/assign`,
+    payload
+  );
+  return response.data;
+}
+
+export async function updateIncidentStatus(incidentId, payload) {
+  const response = await api.patch(
+    `/incidents/${incidentId}/status`,
+    payload
+  );
+  return response.data;
+}
+
+export async function addIncidentNote(incidentId, payload) {
+  const response = await api.post(
+    `/incidents/${incidentId}/notes`,
+    payload
+  );
+  return response.data;
+}
+
+export async function getIncidentActivities(incidentId) {
+  const response = await api.get(
+    `/incidents/${incidentId}/activities`
+  );
+  return response.data;
+}
+
+export async function linkAlertToIncident(incidentId, alertId) {
+  const response = await api.post(
+    `/incidents/${incidentId}/alerts/${alertId}`
+  );
+  return response.data;
+}
+
+export async function getIncidentAlerts(incidentId) {
+  const response = await api.get(
+    `/incidents/${incidentId}/alerts`
+  );
+  return response.data;
+}
+
+// ================================
 // Axios Instance
 // ================================
 
