@@ -39,6 +39,7 @@ import { getOverview, getTrends } from "./services/api";
 import EventsPage from "./components/EventsPage";
 import DetectionsPage from "./components/DetectionsPage";
 import ThreatHuntingPage from "./components/ThreatHuntingPage";
+import IncidentsPage from "./components/IncidentsPage";
 import "./App.css";
 
 const navigation = [
@@ -611,7 +612,9 @@ function App() {
 
         {activePage === "Threat Hunting" && <ThreatHuntingPage />}
 
-        {!["Overview", "Events", "Detections", "Threat Hunting"].includes(activePage) && (
+        {activePage === "Incidents" && <IncidentsPage />}
+
+        {!["Overview", "Events", "Detections", "Threat Hunting", "Incidents"].includes(activePage) && (
           <div className="dashboard-content">
             <section className="welcome-section">
               <div>
